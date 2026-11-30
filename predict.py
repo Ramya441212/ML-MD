@@ -10,7 +10,7 @@ def load_model(model_path="best_model.joblib"):
 def make_prediction(model, input_data):
   prediction = model.predict(input_data)
   probabilities = model.predict_proba(input_data)
-  result = "Mailgnant" if prediction[0]== 0 else
+  result = "Malignant" if prediction[0]== 0 else
 "Benign"
   return {
     "predictions": result,
@@ -29,11 +29,11 @@ if__name__=="__main__":
   sample_input["mean radius"]=15.0
   sample_input["mean texture"]=18.0
   sample_input["mean perimiter"]=100.0
-  input_def=pd.DataFrame(
+  input_df=pd.DataFrame(
     [sample_input],
     columns=feature_names
   )
-  output=make_prediction(model,input_def)
+  output=make_prediction(model,input_df)
   print("Model loaded successfully!")
   print("\nPrediction:",output["prediction"])
   print("\nPrediction Probabilities:")
