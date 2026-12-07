@@ -19,7 +19,7 @@ def make_prediction(model, input_data):
       "benign":probabilities[0][1]
     }
   }
-#STEP 3:Run a sample prediction whwn executed directly
+#STEP 3:Run a sample prediction when executed directly
 if__name__=="__main__":
   model=load_model()
   data=load_breast_cancer()
